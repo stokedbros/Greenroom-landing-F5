@@ -19,7 +19,7 @@ input::placeholder{color:#8fa396}
 <div style="min-height: 100vh; overflow: hidden; background-color: #0a1a11; color: #e9efe9; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
 
 <header style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
-<span style="font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 600; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #a9b9ad">Launching February 2027</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 600; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #a9b9ad">Launching March 2027</span>
 <button type="button" data-act="openPop" style="font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 600; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; background: none; border: 0; color: #e3bd62; padding: 14px 0; cursor: pointer">Get updates</button>
 </header>
 
@@ -60,26 +60,7 @@ input::placeholder{color:#8fa396}
 </div>
 </section>
 
-<section aria-label="Exclusive drop">
-<div style="max-width: 1240px; margin: 0 auto; padding: 8px 24px 64px; display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center">
-<div style="display: flex; flex-direction: column; gap: 6px; align-items: center">
-<span style="font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #e3bd62">December 2026</span>
-<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 118%; font-weight: 700; font-size: clamp(24px, 3vw, 34px); line-height: 1.1">Exclusive drop</h2>
-<p style="margin: 0; color: #c3cfc6">Details will be announced 48 hours before release.</p>
-</div>
-<div data-if="dropPending" style="display: none">
-<div role="timer" aria-label="Time until the exclusive drop" style="display: flex; justify-content: center; gap: clamp(14px, 2.4vw, 30px); font-family: 'Archivo', sans-serif; font-stretch: 125%; font-style: italic; font-weight: 800; font-size: clamp(30px, 4.4vw, 54px); line-height: 1; font-variant-numeric: tabular-nums; color: #f4f7f2">
-<span><span id="dropD">00</span><span style="font-size: 0.36em; font-style: normal; font-weight: 600; letter-spacing: 0.12em; color: #e3bd62; margin-left: 4px">D</span></span>
-<span><span id="dropH">00</span><span style="font-size: 0.36em; font-style: normal; font-weight: 600; letter-spacing: 0.12em; color: #e3bd62; margin-left: 4px">H</span></span>
-<span><span id="dropM">00</span><span style="font-size: 0.36em; font-style: normal; font-weight: 600; letter-spacing: 0.12em; color: #e3bd62; margin-left: 4px">M</span></span>
-<span><span id="dropS">00</span><span style="font-size: 0.36em; font-style: normal; font-weight: 600; letter-spacing: 0.12em; color: #e3bd62; margin-left: 4px">S</span></span>
-</div>
-</div>
-<div data-if="dropLive" style="display: none">
-<p style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-style: italic; font-weight: 800; font-size: clamp(30px, 4.4vw, 54px); line-height: 1; text-transform: uppercase; color: #e3bd62">Available now</p>
-</div>
-</div>
-</section>
+
 
 </main>
 
@@ -145,8 +126,7 @@ input::placeholder{color:#8fa396}
 </div>
 <script>
 (function(){
-  var LAUNCH = new Date('2027-02-05T12:00:00-08:00').getTime();   // launch date
-  var DROP = new Date('2026-12-18T09:00:00-08:00').getTime();     // exclusive drop date
+  var LAUNCH = new Date('2027-03-11T18:00:00-08:00').getTime();   // launch date
   var open = false, mode = 'film', joined = false, lastFocus = null;
   var pop = document.getElementById('gr-pop'), form = document.getElementById('gr-form'), err = document.getElementById('gr-error');
   function two(n){ return String(n).padStart(2,'0'); }
@@ -176,7 +156,7 @@ input::placeholder{color:#8fa396}
     // TODO: send { email, phone } to your list provider here before showing the confirmation.
     seen(); joined = true; render();
   });
-  function tick(){ clock('launch', LAUNCH); clock('drop', DROP); }
+  function tick(){ clock('launch', LAUNCH); }
   tick(); render(); setInterval(tick, 1000);
   var was = false; try { was = sessionStorage.getItem('gr-pop-seen') === '1'; } catch(e){}
   function onScroll(){ if (window.scrollY > 40) openPop('film'); }
